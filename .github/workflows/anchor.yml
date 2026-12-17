@@ -1,0 +1,65 @@
+name: anchor
+
+# Hourly: mirror new resumarsh signed tree heads (verified), stamp them with
+# OpenTimestamps, upgrade pending stamps to Bitcoin attestations, and commit.
+# ⛔ No secrets: everything read is public, and the only credential is this
+# repository's own GITHUB_TOKEN, used to push the commit.
+on:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["scripts/**", "package.json", "package-lock.json", ".github/workflows/anchor.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: anchor
+  cancel-in-progress: false
+
+jobs:
+  anchor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Unit tests (RFC 9162 consistency, signature checks)
+        run: npm test
+      - name: Re-verify everything already mirrored, offline
+        run: npm run check
+      - name: Mirror and verify new tree heads
+        run: npm run anchor
+      - name: Re-verify the chain including the new heads
+        run: npm run check
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install opentimestamps-client==0.8.0
+      - name: Stamp new heads; upgrade pending stamps
+        run: |
+          set -u
+          for f in heads/*.json; do
+            [ -f "$f.ots" ] || ots stamp "$f"
+          done
+          # A pending stamp upgrades once its calendar's Bitcoin transaction
+          # confirms (hours). `ots upgrade` exits non-zero while still pending.
+          for p in heads/*.json.ots; do
+            ots upgrade "$p" || true
+          done
+          rm -f heads/*.ots.bak
+      - name: Commit
+        run: |
+          git config user.name "resumarsh seal-log"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add heads keys
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          n=$(git diff --cached --name-only --diff-filter=A -- 'heads/*.json' | wc -l)
+          git commit -m "Mirror ${n} tree head(s); stamp and upgrade timestamps"
+          git push

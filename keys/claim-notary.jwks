@@ -1,0 +1,11 @@
+{
+  "keys": [
+    {
+      "alg": "EdDSA",
+      "crv": "Ed25519",
+      "kid": "notary-2026-12",
+      "kty": "OKP",
+      "x": "XZ59lj0GRm-DP-e7QZBxKIcDnlgb10BsWbjbUrlmLEI"
+    }
+  ]
+}

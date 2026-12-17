@@ -1,0 +1,17 @@
+{
+  "name": "resumarsh-seal-log",
+  "private": true,
+  "type": "module",
+  "description": "Independent mirror of the resumarsh seal log's signed tree heads, verified and timestamped.",
+  "license": "MIT",
+  "scripts": {
+    "anchor": "node scripts/anchor.mjs",
+    "check": "node scripts/check.mjs",
+    "test": "node --test scripts/verify.test.mjs"
+  },
+  "dependencies": {
+    "@noble/curves": "2.5.0",
+    "@noble/hashes": "2.5.0",
+    "@noble/post-quantum": "0.8.0"
+  }
+}

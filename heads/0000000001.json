@@ -1,0 +1,21 @@
+{
+  "name": "sealLogTreeHeads/1",
+  "treeSize": "1",
+  "rootHash": "1819b73e8164eb0ff976c270993d42e6935356379a09b06d1846056990a709a6",
+  "createTime": "2026-12-17T20:37:30Z",
+  "signatures": [
+    {
+      "algorithm": "ed25519",
+      "kid": "notary-2026-12",
+      "signature": "bqCmenVBX5BQWbKZqquBLb0wbaPn8CxhuVslhdVgy5V0xkT_uMMalm4HSM4zb0v8YsYIgG3GaeswFJVD6SJTDQ",
+      "envelope": "{\"alg\":\"ed25519\",\"content_hash\":\"1819b73e8164eb0ff976c270993d42e6935356379a09b06d1846056990a709a6\",\"hash_alg\":\"rfc6962-sha256\",\"name\":\"sealLogTreeHeads/1\",\"sealed_at\":\"2026-12-17T20:37:30Z\"}"
+    }
+  ],
+  "mirror": {
+    "verified": "valid",
+    "pqProtected": false,
+    "consistentWith": null,
+    "consistencyProof": [],
+    "source": "https://api.resumarsh.com/v1/sealLogTreeHeads/1"
+  }
+}
