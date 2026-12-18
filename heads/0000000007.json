@@ -1,0 +1,25 @@
+{
+  "name": "sealLogTreeHeads/7",
+  "treeSize": "7",
+  "rootHash": "edba38a6965657ff2b18834852541c519c3b72fdb0f7d6e4b2f2384b8f97c7db",
+  "createTime": "2026-12-18T05:47:48Z",
+  "signatures": [
+    {
+      "algorithm": "ed25519",
+      "kid": "notary-2026-12",
+      "signature": "qbwa2dYdtKHn2v1AVdTBavNHp7WWrTC8yVDySagilyztDfXg9MxLNTJ_E2CFqcvqH7kgiDa4Sx8J-RoILspfCw",
+      "envelope": "{\"alg\":\"ed25519\",\"content_hash\":\"edba38a6965657ff2b18834852541c519c3b72fdb0f7d6e4b2f2384b8f97c7db\",\"hash_alg\":\"rfc6962-sha256\",\"name\":\"sealLogTreeHeads/7\",\"sealed_at\":\"2026-12-18T05:47:48Z\"}"
+    }
+  ],
+  "mirror": {
+    "verified": "valid",
+    "pqProtected": false,
+    "consistentWith": 1,
+    "consistencyProof": [
+      "3a387e5e8317c7e258551fb45d5c376b322f0dbc702bb6bfe18c532b6b6ead51",
+      "502749144b29f952b447974f0b82f083f5d05c2c36025c0de2bf6040a0e1282b",
+      "554f0e2b2c2e2fc6fed97c7e58620be81c887880f1ed5bced8805ffedb1c76e3"
+    ],
+    "source": "https://api.resumarsh.com/v1/sealLogTreeHeads/7"
+  }
+}
