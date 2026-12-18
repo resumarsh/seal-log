@@ -1,0 +1,27 @@
+{
+  "name": "sealLogTreeHeads/9",
+  "treeSize": "9",
+  "rootHash": "9264f19ffca207aebc8f69b00d3f2eaaf3746836b7921a1ad1874947b2d54770",
+  "createTime": "2026-12-18T12:17:48Z",
+  "signatures": [
+    {
+      "algorithm": "ed25519",
+      "kid": "notary-2026-12",
+      "signature": "GWPkti84pIsdWb6nHQrcDDdD56HclvIi7zmfwhpoLeJ65p4OBcTvD_4y86Ckc9IQSUwTN9o-gOVAi3frn1QlAw",
+      "envelope": "{\"alg\":\"ed25519\",\"content_hash\":\"9264f19ffca207aebc8f69b00d3f2eaaf3746836b7921a1ad1874947b2d54770\",\"hash_alg\":\"rfc6962-sha256\",\"name\":\"sealLogTreeHeads/9\",\"sealed_at\":\"2026-12-18T12:17:48Z\"}"
+    }
+  ],
+  "mirror": {
+    "verified": "valid",
+    "pqProtected": false,
+    "consistentWith": 7,
+    "consistencyProof": [
+      "24e956650c51d3acb477b05c11cf6962bcc084765cafc392d783be69749ce243",
+      "9b75a6ccdc18bfd073d0075fce68b5b723997a3ee725b9c61df39b0b42abedc2",
+      "3e1fb2728ce2d4e51ac69bd0a383cdd8b30ac6642a30ac4744cda19e9583ab5f",
+      "46186a912dbbbc7b9d955bda66ff4915300bea7727c640b4c3fa171d65a431c9",
+      "792e5419c50c14d61f8de2e1d18c079304b7f7aa44eab822b624d1c2de5f3eb2"
+    ],
+    "source": "https://api.resumarsh.com/v1/sealLogTreeHeads/9"
+  }
+}
